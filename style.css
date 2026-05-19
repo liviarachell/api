@@ -1,0 +1,104 @@
+:root{
+    --bg-1:#2b0f28;
+    --bg-2:#3b1e36;
+    --glass: rgba(255,255,255,0.08);
+    --glass-strong: rgba(255,255,255,0.12);
+    --accent: #a74cbc;
+    --accent-2: #b83be0;
+    --text: #f8fafc;
+    --muted: #cbd5e1;
+    --card-shadow: rgba(0,0,0,0.35);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+    min-height:100vh;
+    font-family:"Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg,var(--bg-1),var(--bg-2));
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:32px;
+    padding:36px;
+    color:var(--text);
+}
+
+.box{
+    width:420px;
+    min-height:340px;
+    background:var(--glass);
+    border:1px solid var(--glass-strong);
+    border-radius:20px;
+    padding:28px;
+    backdrop-filter:blur(10px);
+    box-shadow:0 10px 30px var(--card-shadow);
+    transition:transform .22s ease,box-shadow .22s ease;
+}
+
+.box:hover{transform:translateY(-6px);box-shadow:0 14px 34px rgba(0,0,0,0.42)}
+
+h2{font-size:26px;margin-bottom:16px;color:var(--text)}
+h4{margin-bottom:12px;font-weight:500;color:var(--muted)}
+
+input{
+    width:100%;
+    padding:12px 14px;
+    border:none;
+    outline:none;
+    border-radius:12px;
+    background:rgba(255,255,255,0.06);
+    color:var(--text);
+    font-size:15px;
+    margin-bottom:14px;
+    transition:background .18s,box-shadow .18s;
+}
+
+input::placeholder{color:var(--muted)}
+
+input:focus{
+    background:rgba(255,255,255,0.1);
+    box-shadow:0 4px 14px rgba(214,93,240,0.12);
+    border:1px solid rgba(214,93,240,0.18);
+}
+
+button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:12px;
+    background:linear-gradient(90deg,var(--accent),var(--accent-2));
+    color:#fff;
+    font-size:15px;
+    font-weight:600;
+    cursor:pointer;
+    transition:transform .12s,filter .12s;
+}
+
+button:hover{transform:translateY(-2px);filter:brightness(1.03)}
+
+#statusSistemaA{
+    margin-top:16px;
+    padding:10px;
+    border-radius:10px;
+    background:rgba(255,255,255,0.04);
+    color:var(--muted);
+    font-size:13px;
+}
+
+pre{
+    margin-top:10px;
+    background:rgba(20,10,25,0.65);
+    border-radius:12px;
+    padding:14px;
+    color:#e9c8fb;
+    font-size:13px;
+    overflow:auto;
+    min-height:150px;
+    border:1px solid rgba(255,255,255,0.03);
+}
+
+@media (max-width:950px){
+    body{flex-direction:column}
+    .box{width:100%;max-width:450px}
+}
